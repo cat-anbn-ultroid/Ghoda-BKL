@@ -49,7 +49,7 @@ function renderAuth() {
   disposeBoard();
   app.innerHTML = `
     <main class="auth-shell">
-      <div class="auth-brand"><div class="brand-mark">♞</div><span>CHESS<span>360</span> <i>AI</i></span></div>
+      <div class="auth-brand"><div class="brand-mark">♞</div><span>GHODA<span>BKL</span> <i>.COM</i></span></div>
       <section class="auth-card">
         <div class="eyebrow">YOUR PERSONAL PERFORMANCE LAB</div>
         <h1>${state.authMode === 'login' ? 'Welcome back.' : 'Create your chess lab.'}</h1>
@@ -96,7 +96,7 @@ function shell(content) {
   return `
     <div class="app-shell">
       <aside class="sidebar">
-        <div class="side-brand"><div class="brand-mark">♞</div><div><b>CHESS<span>360</span> <i>AI</i></b><small>PERSONAL PERFORMANCE LAB</small></div></div>
+        <div class="side-brand"><div class="brand-mark">♞</div><div><b>GHODA<span>BKL</span> <i>.COM</i></b><small>PERSONAL PERFORMANCE LAB</small></div></div>
         <div class="side-section">WORKSPACE</div>
         <nav>
           ${nav('dashboard','◫','Overview')}
@@ -109,7 +109,7 @@ function shell(content) {
         <button class="logout" data-action="logout">↪ Sign out</button>
       </aside>
       <main class="main-area">
-        <header class="topbar"><div><div class="eyebrow">CHESS 360° / ${esc(state.page.toUpperCase())}</div><strong>${esc(state.user?.username || 'Player')}</strong></div><div class="top-right"><span class="top-pill">1500 RAPID PROJECT</span><span class="avatar">${esc((state.user?.username || 'P')[0].toUpperCase())}</span></div></header>
+        <header class="topbar"><div><div class="eyebrow">GHODABKL.COM / ${esc(state.page.toUpperCase())}</div><strong>${esc(state.user?.username || 'Player')}</strong></div><div class="top-right"><span class="top-pill">1500 RAPID PROJECT</span><span class="avatar">${esc((state.user?.username || 'P')[0].toUpperCase())}</span></div></header>
         <section class="page-content">${content}</section>
       </main>
     </div><div id="toast" class="toast"></div>`;
@@ -146,7 +146,7 @@ function dashboardPage() {
     </div>
     <div class="dashboard-grid">
       <section class="panel archive-panel"><div class="panel-head"><div><div class="eyebrow">CLOUD ARCHIVE</div><h2>${hasGames ? 'Your games are in the cloud.' : 'Bring your games into the cloud.'}</h2></div><span class="status-chip ${hasGames?'good':'wait'}">${hasGames?'CONNECTED':'NOT IMPORTED'}</span></div>
-        <p>${hasGames ? `${fmt(s.games)} games stored in your account. Import the old Stockfish backup to create mistake-derived puzzles.` : 'Import the 850-game archive from your existing Chess 360° repository. Your original PGNs are preserved.'}</p>
+        <p>${hasGames ? `${fmt(s.games)} games stored in your account. Import the old Stockfish backup to create mistake-derived puzzles.` : 'Import the 850-game archive from your existing GhodaBKL.com repository. Your original PGNs are preserved.'}</p>
         <div class="actions-row"><button class="btn primary" data-action="import-legacy" ${state.importBusy?'disabled':''}>${state.importBusy?'Importing…':'Import my 850 games'} ↗</button><button class="btn secondary" data-action="select-backup">Import Stockfish backup</button><input id="backup-file" type="file" accept=".json,application/json" hidden /></div>
         <div class="microcopy">Your old engine evaluations are stored locally in the original browser. Export them once, then upload the JSON backup here.</div>
       </section>
@@ -172,7 +172,7 @@ function puzzlesPage() {
     <div class="page-title-row"><div><div class="eyebrow">TACTICAL REHABILITATION</div><h1>Your mistake <span>arena.</span></h1><p>No random puzzle database. These positions are taken from your own lost opportunities.</p></div><button class="btn primary" data-action="generate-puzzles">↻ Build puzzle bank</button></div>
     <div class="puzzle-banner"><div class="puzzle-banner-icon">♞</div><div><b>${fmt(state.stats?.puzzles)} real positions identified</b><p>Built from ${fmt(state.stats?.analyses)} complete Stockfish scans. Each solution is checked for legality against its original FEN.</p></div><div class="puzzle-banner-stat"><b>${fmt(solved)}</b><small>SOLVED</small></div></div>
     <div class="filter-row"><span>FILTER YOUR MISTAKES</span>${filterChip('all','All')}${filterChip('Blunder','Blunders')}${filterChip('Mistake','Mistakes')}${filterChip('Inaccuracy','Inaccuracies')}</div>
-    <div class="puzzle-list">${rows.length ? rows.map((p,i)=>`<button class="puzzle-list-row" data-puzzle="${esc(p._id)}"><span class="puzzle-index">${String(i+1).padStart(2,'0')}</span><span class="puzzle-info"><b>Game #${fmt(p.externalGameId)} · ${esc(p.opponent || 'Opponent')}</b><small>${esc(p.gameDate || 'Date unavailable')} · move ${Math.ceil(Number(p.ply||0)/2)} · ${esc(p.phase || 'Unknown phase')}</small></span><span class="severity ${p.classification.toLowerCase()}">${esc(p.classification)}</span><span class="loss-score">${fmt(p.cpl)} <small>cp</small></span><span class="puzzle-open">${p.solved?'✓':'↗'}</span></button>`).join('') : `<div class="empty-state"><div>♟</div><h3>${state.stats?.analyses ? 'No puzzles in this filter.' : 'Your mistakes are waiting for their first scan.'}</h3><p>${state.stats?.analyses ? 'Try another severity filter.' : 'Import your Stockfish backup from the old Chess 360° browser. The archive itself does not contain engine evaluations, so no puzzle will be fabricated.'}</p><button class="btn secondary" data-page="dashboard">Go to archive import</button></div>`}</div>
+    <div class="puzzle-list">${rows.length ? rows.map((p,i)=>`<button class="puzzle-list-row" data-puzzle="${esc(p._id)}"><span class="puzzle-index">${String(i+1).padStart(2,'0')}</span><span class="puzzle-info"><b>Game #${fmt(p.externalGameId)} · ${esc(p.opponent || 'Opponent')}</b><small>${esc(p.gameDate || 'Date unavailable')} · move ${Math.ceil(Number(p.ply||0)/2)} · ${esc(p.phase || 'Unknown phase')}</small></span><span class="severity ${p.classification.toLowerCase()}">${esc(p.classification)}</span><span class="loss-score">${fmt(p.cpl)} <small>cp</small></span><span class="puzzle-open">${p.solved?'✓':'↗'}</span></button>`).join('') : `<div class="empty-state"><div>♟</div><h3>${state.stats?.analyses ? 'No puzzles in this filter.' : 'Your mistakes are waiting for their first scan.'}</h3><p>${state.stats?.analyses ? 'Try another severity filter.' : 'Import your Stockfish backup from the old GhodaBKL.com browser. The archive itself does not contain engine evaluations, so no puzzle will be fabricated.'}</p><button class="btn secondary" data-page="dashboard">Go to archive import</button></div>`}</div>
     <p class="footnote">Positions are generated only from your moves classified as Blunder, Mistake or Inaccuracy. The expected answer is the legal Stockfish best move saved for that exact position. Alternative good moves may not be accepted in this first version.</p>
   `;
 }
@@ -197,7 +197,7 @@ function puzzlePage() {
 function coachPage() {
   return `
     <div class="page-title-row"><div><div class="eyebrow">GEMINI PERSONAL CHESS COACH</div><h1>Ask your <span>own archive.</span></h1><p>Questions are grounded in your imported games and completed Stockfish records.</p></div><span class="status-chip ${state.geminiConfigured ? 'good' : 'wait'}">GEMINI SERVER SIDE</span></div>
-    <div class="coach-layout"><section class="panel coach-chat"><div class="coach-intro"><div class="coach-orb">✳</div><div><b>Chess 360° Coach</b><small>Powered by your game evidence + Gemini</small></div></div><div id="coach-answer" class="coach-answer"><h2>What should we work on?</h2><p>Ask a question about your real patterns. The coach will use saved archive evidence and avoid inventing evaluations.</p><div class="suggestion-row"><button data-question="What are my biggest recurring mistakes?">My biggest weaknesses</button><button data-question="Compare my results and error patterns as White versus Black.">White vs Black</button><button data-question="Give me a 60-minute training plan based on my recorded mistakes.">My daily training plan</button></div></div><form id="coach-form" class="coach-form"><textarea name="question" required maxlength="1200" placeholder="Ask: Why do I keep dropping pieces in the middlegame?" rows="3"></textarea><button class="btn primary" type="submit">Ask Gemini ↗</button></form><div class="microcopy">AI output can be wrong. The app sends a small set of FENs and aggregated error examples—not your full PGN archive—to Gemini. Google currently states that free-tier API content may be used to improve its products. Use the coach with that in mind.</div></section>
+    <div class="coach-layout"><section class="panel coach-chat"><div class="coach-intro"><div class="coach-orb">✳</div><div><b>GhodaBKL.com Coach</b><small>Powered by your game evidence + Gemini</small></div></div><div id="coach-answer" class="coach-answer"><h2>What should we work on?</h2><p>Ask a question about your real patterns. The coach will use saved archive evidence and avoid inventing evaluations.</p><div class="suggestion-row"><button data-question="What are my biggest recurring mistakes?">My biggest weaknesses</button><button data-question="Compare my results and error patterns as White versus Black.">White vs Black</button><button data-question="Give me a 60-minute training plan based on my recorded mistakes.">My daily training plan</button></div></div><form id="coach-form" class="coach-form"><textarea name="question" required maxlength="1200" placeholder="Ask: Why do I keep dropping pieces in the middlegame?" rows="3"></textarea><button class="btn primary" type="submit">Ask Gemini ↗</button></form><div class="microcopy">AI output can be wrong. The app sends a small set of FENs and aggregated error examples—not your full PGN archive—to Gemini. Google currently states that free-tier API content may be used to improve its products. Use the coach with that in mind.</div></section>
     <aside class="panel coach-context"><div class="eyebrow">CONTEXT AVAILABLE</div><h3>Your evidence base</h3><div class="context-line"><span>Games in cloud</span><b>${fmt(state.stats?.games)}</b></div><div class="context-line"><span>Complete Stockfish scans</span><b>${fmt(state.stats?.analyses)}</b></div><div class="context-line"><span>Your classified errors</span><b>${fmt(state.stats?.userErrors)}</b></div><div class="context-line"><span>Mistake-derived puzzles</span><b>${fmt(state.stats?.puzzles)}</b></div><p class="footnote">Gemini explains evidence; it does not run Stockfish. API requests are rate-limited on the server and the key is never sent to this browser.</p></aside></div>
   `;
 }
@@ -245,7 +245,7 @@ async function action(type) {
       node.innerHTML=`<div class="eyebrow">GEMINI ANALYSIS</div><div class="markdown-lite">${esc(explanation).replace(/\n/g,'<br>')}</div>`;return;
     }
     if(type==='export'){
-      const data=await api('/api/export');downloadJson(data,'chess360-cloud-backup.json');return;
+      const data=await api('/api/export');downloadJson(data,'ghodabkl-cloud-backup.json');return;
     }
   } catch(err){toast(err.message,true);state.importBusy=false;if(state.page!=='puzzle')render();}
 }
@@ -315,11 +315,11 @@ async function sendCoachQuestion(event) {
   event.preventDefault();
   const form=event.currentTarget;const question=new FormData(form).get('question')?.trim();if(!question)return;
   const answer=app.querySelector('#coach-answer');
-  answer.innerHTML=`<div class="user-question">${esc(question)}</div><div class="coach-loading"><span></span><span></span><span></span> Chess 360° is reviewing your evidence…</div>`;
+  answer.innerHTML=`<div class="user-question">${esc(question)}</div><div class="coach-loading"><span></span><span></span><span></span> GhodaBKL.com is reviewing your evidence…</div>`;
   form.querySelector('button').disabled=true;
   try {
     const result=await api('/api/ai/coach',{method:'POST',body:JSON.stringify({question})});
-    answer.innerHTML=`<div class="user-question">${esc(question)}</div><div class="coach-response"><div class="eyebrow">CHESS 360° COACH</div><div class="markdown-lite">${esc(result.answer).replace(/\n/g,'<br>')}</div></div>`;
+    answer.innerHTML=`<div class="user-question">${esc(question)}</div><div class="coach-response"><div class="eyebrow">GHODABKL.COM COACH</div><div class="markdown-lite">${esc(result.answer).replace(/\n/g,'<br>')}</div></div>`;
     form.reset();
   } catch(err){answer.innerHTML=`<div class="notice-error">${esc(err.message)}</div>`;}
   finally {form.querySelector('button').disabled=false;}
