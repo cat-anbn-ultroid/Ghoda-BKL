@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
     "dev:server": "node --watch server/index.js",
@@ -11,7 +13,8 @@
     "build": "vite build",
     "start": "node server/index.js",
     "check": "node --check server/index.js && node --check server/routes/api.js && node --check src/main.js && node --check src/board3d.js && node --check server/services/archive.js && node --check server/services/gemini.js && node --check server/services/puzzles.js && node --check server/services/puzzle-rules.js && node --check server/services/puzzle-rules.test.js",
-    "test": "node --test"
+    "test": "node --test",
+    "validate:archive": "node scripts/validate-archive.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.0.0",
