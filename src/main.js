@@ -233,8 +233,16 @@ async function action(type) {
     if(type==='generate-puzzles'){
       const btn=app.querySelector('[data-action="generate-puzzles"]');if(btn){btn.disabled=true;btn.textContent='Building…';}
       const result=await api('/api/puzzles/generate',{method:'POST',body:'{}'});
-      toast(`${fmt(result.created)} new puzzles created · ${fmt(result.candidates)} valid candidates.`);
-      await loadHome();state.page='puzzles';return;
+      state.page='puzzles';
+      toast(result.created
+        ? `${fmt(result.created)} new puzzles created from ${fmt(result.candidates)} candidates.`
+        : `No new puzzles. ${fmt(result.ownClassifiedMistakes)} own classified mistakes found; ${fmt(result.candidates)} valid candidates. Check whether Stockfish analyses are imported and marked complete.`, !result.created && !result.existingPreserved);
+      await loadHome();
+      render();
+      if (!result.created && result.ownClassifiedMistakes === 0) {
+        toast('No completed Stockfish mistakes found for your games. Import the Stockfish backup first.', true);
+      }
+      return;
     }
     if(type==='reset-puzzle'){
       state.puzzleChess=new Chess(state.activePuzzle.fen);state.selectedSquare=null;state.puzzleMessage='Position reset. Find the best move.';render();return;
