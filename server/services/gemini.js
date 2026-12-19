@@ -53,7 +53,7 @@ ${JSON.stringify(context)}
 USER QUESTION:
 ${question}`;
   const response = await getClient().models.generateContent({
-    model: process.env.GEMINI_MODEL || 'gemini-3.6-flash',
+    model: process.env.GEMINI_MODEL || 'gemini-4-hydrogen',
     contents: prompt,
     config: { temperature: 0.35, maxOutputTokens: 900 }
   });
