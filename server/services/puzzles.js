@@ -8,17 +8,30 @@ export async function generateMistakePuzzles(userId) {
   ]);
   const gameById = new Map(games.map(g => [Number(g.externalId), g]));
   const operations = [];
-  let invalid = 0;
+  const diagnostics = {
+    analysesFound: analyses.length,
+    completeAnalyses: analyses.filter(a => a.complete).length,
+    gamesFound: games.length,
+    ownClassifiedMistakes: 0,
+    skippedSameAsBestMove: 0,
+    missingFen: 0,
+    missingBestMove: 0,
+    invalidOrIllegalBestMove: 0,
+    candidates: 0
+  };
   for (const analysis of analyses) {
     const game = gameById.get(Number(analysis.externalGameId));
     if (!game) continue;
     for (const move of analysis.moves || []) {
       if (!['Blunder', 'Mistake', 'Inaccuracy'].includes(move.classification)) continue;
       if (move.color !== (game.playerColor === 'white' ? 'w' : 'b')) continue;
-      if (!move.beforeFen || !move.bestMove || move.bestMove === move.uci) continue;
-      if (!isEligibleOwnMistake(move, game.playerColor)) { invalid++; continue; }
+      diagnostics.ownClassifiedMistakes++;
+      if (!move.beforeFen) { diagnostics.missingFen++; continue; }
+      if (!move.bestMove) { diagnostics.missingBestMove++; continue; }
+      if (move.bestMove === move.uci) { diagnostics.skippedSameAsBestMove++; continue; }
+      if (!isEligibleOwnMistake(move, game.playerColor)) { diagnostics.invalidOrIllegalBestMove++; continue; }
       const solution = findLegalMove(move.beforeFen, move.bestMove);
-      if (!solution) { invalid++; continue; }
+      if (!solution) { diagnostics.invalidOrIllegalBestMove++; continue; }
       const pv = principalVariationToSan(move.beforeFen, move.pv);
       const tags = [move.classification, move.phase, move.moveType].filter(Boolean);
       const doc = {
@@ -35,12 +48,13 @@ export async function generateMistakePuzzles(userId) {
       } });
     }
   }
+  diagnostics.candidates = operations.length;
   let created = 0;
   for (let i = 0; i < operations.length; i += 250) {
     const r = await Puzzle.bulkWrite(operations.slice(i, i + 250), { ordered: false });
     created += r.upsertedCount || 0;
   }
-  return { candidates: operations.length, created, invalid, existingPreserved: operations.length - created };
+  return { ...diagnostics, created, existingPreserved: operations.length - created };
 }
 
 export async function submitPuzzleMove(puzzle, uci) {
